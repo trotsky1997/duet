@@ -1,0 +1,9 @@
+* text=auto
+*.ps1 text eol=crlf
+*.png binary
+*.wav binary
+*.mp4 binary
+*.srt -text whitespace=cr-at-eol,-blank-at-eof
+*.xlsx binary
+*.pptx binary
+*.zip binary

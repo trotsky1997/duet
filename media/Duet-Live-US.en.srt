@@ -1,0 +1,64 @@
+﻿1
+00:00:00,403 --> 00:00:02,138
+You  |  Open the income statement.
+
+2
+00:00:02,420 --> 00:00:03,963
+Duet  |  Opening the income statement.
+
+3
+00:00:05,049 --> 00:00:07,282
+You  |  Calculate the profit for each month.
+
+4
+00:00:07,720 --> 00:00:09,496
+Duet  |  I found 6 months of data. I’ll…
+
+5
+00:00:09,500 --> 00:00:10,921
+You  |  Hold on a second.
+
+6
+00:00:11,375 --> 00:00:14,355
+Duet  |  Paused. I’ve made 2 changes so far.
+
+7
+00:00:14,767 --> 00:00:17,484
+You  |  How much did revenue grow from April to May?
+
+8
+00:00:18,725 --> 00:00:22,574
+Duet  |  $200,000 increase, or 12.5%.
+
+9
+00:00:22,899 --> 00:00:24,856
+You  |  Only calculate May’s profit.
+
+10
+00:00:26,444 --> 00:00:28,845
+Duet  |  May profit is $700,000.
+
+11
+00:00:29,186 --> 00:00:31,166
+You  |  Add the May numbers to the deck.
+
+12
+00:00:31,624 --> 00:00:32,996
+Duet  |  I’ll add May revenue, profit,
+
+13
+00:00:33,000 --> 00:00:34,515
+Duet  |  and the monthly growth rate.
+
+14
+00:00:38,060 --> 00:00:41,517
+Duet  |  Done. Revenue is up 12.5%.
+
+15
+00:00:41,880 --> 00:00:43,733
+You  |  Make the growth rate bigger.
+
+16
+00:00:45,748 --> 00:00:47,851
+Duet  |  It’s now 120 points.
+

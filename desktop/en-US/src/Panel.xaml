@@ -1,0 +1,168 @@
+<Window x:Class="Duet.Panel" x:ClassModifier="internal" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="Duet · 双工助手"
+ Width="466" Height="708" WindowStyle="None" AllowsTransparency="True" Background="Transparent"
+ ShowActivated="False" Topmost="True" ResizeMode="NoResize" FontFamily="Microsoft YaHei UI" FontSize="13"
+ Foreground="#21252D" UseLayoutRounding="True" TextOptions.TextFormattingMode="Display" WindowStartupLocation="Manual">
+ <Window.Resources>
+  <Style TargetType="Button">
+   <Setter Property="Padding" Value="10,4"/><Setter Property="Background" Value="Transparent"/>
+   <Setter Property="Foreground" Value="#444956"/><Setter Property="BorderThickness" Value="0"/>
+   <Setter Property="Height" Value="32"/><Setter Property="Cursor" Value="Hand"/>
+   <Setter Property="VerticalContentAlignment" Value="Center"/><Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+   <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button">
+    <Border x:Name="bg" Background="{TemplateBinding Background}" CornerRadius="10" Padding="{TemplateBinding Padding}"
+            BorderThickness="{TemplateBinding BorderThickness}" BorderBrush="{TemplateBinding BorderBrush}">
+     <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" RecognizesAccessKey="True"/>
+    </Border>
+    <ControlTemplate.Triggers>
+     <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="bg" Property="Background" Value="#EAE8E3"/><Setter Property="Foreground" Value="#181D25"/></Trigger>
+     <Trigger Property="IsPressed" Value="True"><Setter TargetName="bg" Property="Background" Value="#DEDAD3"/></Trigger>
+     <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="bg" Property="BorderBrush" Value="#8276CE"/><Setter TargetName="bg" Property="BorderThickness" Value="1"/></Trigger>
+     <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value=".42"/></Trigger>
+    </ControlTemplate.Triggers>
+   </ControlTemplate></Setter.Value></Setter>
+  </Style>
+  <Style x:Key="Icon" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+   <Setter Property="FontFamily" Value="Segoe Fluent Icons, Segoe MDL2 Assets"/>
+   <Setter Property="Width" Value="32"/><Setter Property="Padding" Value="0"/><Setter Property="FontSize" Value="14"/>
+  </Style>
+  <Style x:Key="Chip" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+   <Setter Property="Background" Value="#F1F0EC"/><Setter Property="Margin" Value="0,0,6,0"/>
+   <Setter Property="FontSize" Value="12"/><Setter Property="Height" Value="29"/><Setter Property="Padding" Value="10,2"/>
+  </Style>
+ </Window.Resources>
+ <Border Margin="10" CornerRadius="23" Background="#FCFBF9" BorderBrush="#20000000" BorderThickness="1">
+  <Border.Effect><DropShadowEffect BlurRadius="18" ShadowDepth="3" Color="#1F2736" Opacity=".2"/></Border.Effect>
+  <Grid Margin="17,10,17,15">
+   <Grid.RowDefinitions>
+    <RowDefinition Height="42"/><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/>
+    <RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/>
+   </Grid.RowDefinitions>
+   <Grid Grid.Row="0" Background="Transparent" MouseLeftButtonDown="DragHeader" Margin="0,0,-4,0">
+    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+     <Border Width="30" Height="30" CornerRadius="10" Background="#232630">
+      <Canvas Width="22" Height="22">
+       <Path Stroke="#FFB587" StrokeThickness="3.2" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Data="M4,10 L4,14 M9,4 L9,18"/>
+       <Path Stroke="#F9F5EB" StrokeThickness="3.2" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Data="M14,6 L14,16 M19,9 L19,12"/>
+      </Canvas>
+     </Border>
+     <TextBlock Text="Duet" FontFamily="Segoe UI Variable Display, Segoe UI" FontWeight="Bold" FontSize="22" Margin="9,-1,13,0" VerticalAlignment="Center"/>
+     <Ellipse x:Name="Dot" Width="7" Height="7" Fill="#44927C" VerticalAlignment="Center"/>
+     <TextBlock x:Name="FrontState" Text="就绪" Foreground="#646975" FontSize="12" Margin="6,0,0,0" VerticalAlignment="Center" MaxWidth="129" TextTrimming="CharacterEllipsis"/>
+    </StackPanel>
+    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+     <Button x:Name="QuickStop" Style="{StaticResource Icon}" Visibility="Collapsed" ToolTip="停止任务" Content="&#xE71A;" Foreground="#BC4F39" Click="StopClick"/>
+     <Button Style="{StaticResource Icon}" ToolTip="协作与语音设置" Content="&#xE713;" Click="SettingsClick"/>
+     <Button x:Name="CompactButton" Style="{StaticResource Icon}" ToolTip="收起面板" Content="&#xE73F;" Click="CompactClick"/>
+     <Button Style="{StaticResource Icon}" ToolTip="最小化" Content="&#xE921;" Click="MinimizeClick"/>
+     <Button Style="{StaticResource Icon}" ToolTip="退出 Duet" Content="&#xE8BB;" Click="ExitClick"/>
+    </StackPanel>
+   </Grid>
+   <StackPanel x:Name="WorkArea" Grid.Row="1" Margin="0,8,0,0">
+    <Grid Margin="0,0,0,7">
+     <Button x:Name="TargetButton" HorizontalAlignment="Left" Click="TargetClick" Padding="4,0" ToolTip="切换 Word、Excel、PowerPoint、资源管理器或独立窗口">
+      <StackPanel Orientation="Horizontal">
+       <TextBlock x:Name="SourceIcon" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" Text="&#xE8B9;" Margin="0,2,8,0" VerticalAlignment="Center"/>
+       <TextBlock x:Name="SourceTitle" MaxWidth="207" Text="Microsoft PowerPoint" FontWeight="DemiBold" TextTrimming="CharacterEllipsis" VerticalAlignment="Center"/>
+       <TextBlock FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" Text="&#xE70D;" Margin="7,2,0,0" FontSize="10" VerticalAlignment="Center"/>
+      </StackPanel>
+     </Button>
+     <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+      <Button x:Name="Prev" Style="{StaticResource Icon}" Content="&#xE76B;" ToolTip="上一页" Click="PrevClick" Visibility="Collapsed"/>
+      <Button x:Name="Next" Style="{StaticResource Icon}" Content="&#xE76C;" ToolTip="下一页" Click="NextClick" Visibility="Collapsed"/>
+      <Button x:Name="SourceAction" Content="另存副本" FontSize="12" Foreground="#676C77" IsEnabled="False" Click="SourceClick"/>
+     </StackPanel>
+    </Grid>
+    <Border x:Name="LinkedBar" Visibility="Collapsed" Background="#F1F0EE" CornerRadius="10" Padding="3" Margin="0,0,0,7">
+     <DockPanel>
+      <Button x:Name="ShowSlide" DockPanel.Dock="Left" Click="SlideClick" Content="幻灯片" FontSize="12" Padding="11,2"/>
+      <Button x:Name="UnlinkButton" DockPanel.Dock="Right" Style="{StaticResource Icon}" Click="UnlinkClick" Content="&#xE711;" ToolTip="解除窗口关联，保留当前文稿"/>
+      <Button x:Name="ShowLinked" Click="LinkedClick" Padding="9,2">
+       <TextBlock x:Name="LinkedName" TextTrimming="CharacterEllipsis" MaxWidth="240" FontSize="12"/>
+      </Button>
+     </DockPanel>
+    </Border>
+    <Grid x:Name="Picture" Height="230" ClipToBounds="True" MouseLeftButtonDown="PictureClick" Cursor="Cross" ToolTip="点击幻灯片选取对象，或定位窗口坐标">
+     <Border CornerRadius="15" Background="#E6E5E4"/>
+     <Border CornerRadius="15">
+      <Border.Background><ImageBrush x:Name="Art" Stretch="Uniform" AlignmentX="Center" AlignmentY="Center"/></Border.Background>
+     </Border>
+     <Border x:Name="EmptySlide" Background="#F2F0ED" CornerRadius="15" Cursor="Arrow" MouseLeftButtonDown="IgnoreClick">
+      <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+       <Grid Width="54" Height="43" Margin="0,0,0,13">
+        <Border Background="#F2AE8D" CornerRadius="4" Width="44" Height="34" HorizontalAlignment="Right" VerticalAlignment="Top"/>
+        <Border Background="#C84824" CornerRadius="5" Width="45" Height="34" HorizontalAlignment="Left" VerticalAlignment="Bottom">
+         <Canvas Width="28" Height="20">
+          <Path Fill="White" Data="M10 0 A10 10 0 1 0 20 10 L10 10 Z"/>
+          <Path Fill="#F9AC83" Data="M13 0 L13 7 L20 7 A8 8 0 0 0 13 0"/>
+          <Path Stroke="White" StrokeThickness="1.5" Data="M23 7 H28 M23 12 H28"/>
+         </Canvas>
+        </Border>
+       </Grid>
+       <TextBlock x:Name="EmptyTitle" Text="正在连接 PowerPoint…" FontSize="17" FontWeight="DemiBold" HorizontalAlignment="Center"/>
+       <TextBlock x:Name="EmptyDescription" Text="正在准备桌面版 Office" Foreground="#656972" HorizontalAlignment="Center" FontSize="12" Margin="0,6,0,14"/>
+       <StackPanel x:Name="FileActions" Orientation="Horizontal" HorizontalAlignment="Center" Visibility="Collapsed">
+        <Button Content="打开 Office 副本" Click="FileClick" Background="White" Margin="0,0,7,0" Padding="13,4"/>
+        <Button Content="连接当前演示" Click="AttachClick" Background="#272C38" Foreground="White" Padding="13,4" ToolTip="直接编辑 PowerPoint 当前窗口中的文稿"/>
+       </StackPanel>
+       <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,6,0,0">
+        <Button Content="新建 Word" Foreground="#2E60A7" Click="NewWordClick" FontSize="12"/>
+        <Button Content="新建 Excel" Foreground="#147650" Click="NewExcelClick" FontSize="12"/>
+        <Button Content="资源管理器" Foreground="#91621B" Click="FolderClick" FontSize="12"/>
+       </StackPanel>
+      </StackPanel>
+     </Border>
+     <Canvas IsHitTestVisible="False" ClipToBounds="True">
+      <Rectangle x:Name="SelectedObject" Visibility="Collapsed" Stroke="#DF7041" StrokeThickness="1.5" StrokeDashArray="4,2" RadiusX="3" RadiusY="3"/>
+      <Grid x:Name="Crosshair" Visibility="Collapsed" Width="32" Height="32">
+       <Ellipse Fill="#48F58157" Stroke="White" StrokeThickness="2" Width="24" Height="24"/>
+       <Ellipse Width="8" Height="8" Fill="#ED6538"/>
+       <Path Data="M16 17 L18 32 L22 27 L27 31 L30 28 L25 23 L31 21 Z" Fill="#222631" Stroke="White" StrokeThickness="1.4" StrokeLineJoin="Round"/>
+      </Grid>
+     </Canvas>
+     <Border x:Name="Stale" Background="#B0232630" CornerRadius="14" Visibility="Collapsed">
+      <TextBlock Text="画面已过期，请还原目标窗口" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+     </Border>
+    </Grid>
+    <Grid Margin="1,8,0,10" Height="34">
+     <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+      <TextBlock x:Name="PageStatus" Text="后台" FontSize="12" Foreground="#777A82" VerticalAlignment="Center" Margin="0,0,9,0"/>
+      <TextBlock x:Name="Status" Text="正在准备" MaxWidth="220" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+     </StackPanel>
+     <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+      <Button x:Name="PauseButton" Style="{StaticResource Icon}" Content="&#xE769;" ToolTip="暂停或继续" Click="PauseClick"/>
+      <Button x:Name="StopButton" Style="{StaticResource Icon}" Content="&#xE71A;" ToolTip="停止任务 · 连按两次 Esc" Click="StopClick"/>
+     </StackPanel>
+    </Grid>
+    <Border Height="1" Background="#E8E6E1"/>
+   </StackPanel>
+   <ScrollViewer Grid.Row="2" x:Name="Scroll" VerticalScrollBarVisibility="Auto" Margin="1,8,0,7" HorizontalScrollBarVisibility="Disabled">
+    <StackPanel x:Name="Messages" Margin="0,0,8,0"/>
+   </ScrollViewer>
+   <Border x:Name="ConfirmBar" Grid.Row="3" Background="#FDEBD9" CornerRadius="12" Padding="10,7" Margin="0,2,0,9" Visibility="Collapsed">
+    <DockPanel>
+     <Button x:Name="ConfirmAction" DockPanel.Dock="Right" Click="ConfirmClick" Background="White" Content="执行一次"/>
+     <Button DockPanel.Dock="Right" Click="StopClick" Content="取消"/>
+     <TextBlock x:Name="ConfirmText" VerticalAlignment="Center" TextWrapping="Wrap" MaxHeight="88" TextTrimming="CharacterEllipsis"/>
+    </DockPanel>
+   </Border>
+   <StackPanel Grid.Row="4" x:Name="Chips" Orientation="Horizontal" Margin="0,0,0,11"/>
+   <Border Grid.Row="5" x:Name="Composer" BorderBrush="#DDDBD6" BorderThickness="1" Background="White" CornerRadius="16" Padding="8">
+    <Grid>
+     <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+     <Button Style="{StaticResource Icon}" x:Name="Mic" ToolTip="开启或关闭本地语音识别" Content="&#xE720;" FontSize="17" Click="MicClick" Height="36" Width="36"/>
+     <Grid Grid.Column="1" Margin="7,0">
+      <TextBlock x:Name="Hint" Text="输入指令，或说出你的想法" Foreground="#96999F" IsHitTestVisible="False" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+      <TextBox x:Name="Input" BorderThickness="0" Background="Transparent" VerticalContentAlignment="Center" FontSize="14" AcceptsReturn="True" TextWrapping="Wrap"
+               Padding="0,4" MaxHeight="72" MaxLength="4000" PreviewKeyDown="InputKey" TextChanged="TextChanged" VerticalScrollBarVisibility="Auto"/>
+     </Grid>
+     <Button x:Name="Send" Grid.Column="2" Style="{StaticResource Icon}" Background="#262934" Foreground="White" Width="36" Height="36" FontSize="16" ToolTip="发送 · Enter" Content="&#xE74A;" Click="SendClick"/>
+    </Grid>
+   </Border>
+   <Grid x:Name="Footer" Grid.Row="6" Margin="3,9,3,0">
+    <TextBlock x:Name="Mode" Foreground="#777B83" FontSize="11" Text="本地控制 · Codex 协作"/>
+    <TextBlock Foreground="#777B83" FontSize="11" HorizontalAlignment="Right" Text="连按两次 Esc 停止"/>
+   </Grid>
+  </Grid>
+ </Border>
+</Window>
