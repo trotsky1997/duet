@@ -1,2 +1,6 @@
 allowBuilds:
   esbuild: false
+
+# Remotion dependencies still pin 7.5.3. Keep the patched major version.
+overrides:
+  "semver@7.5.3": "7.8.6"
