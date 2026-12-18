@@ -19,6 +19,6 @@ pnpm exec remotion render src/index.ts DuetUSD out/intro-us.mp4
 pnpm exec remotion render src/index.ts DuetEndEn out/end-us.mp4
 ```
 
-The [final videos](../media) combine the 36-second introduction with native window recordings and the animated sign-off. Live footage comes from the [desktop recorder](../desktop/en-US/README.md). The Remotion project covers the animated material only.
+The [final videos](../media) combine the 36-second introduction with native window recordings and the animated sign-off. Live footage comes from the [desktop recorder](../desktop/docs/en-US.md). The Remotion project covers the animated material only.
 
 [中文工程说明](编辑说明.md)

@@ -1,9 +1,9 @@
 {
   "name": "duet-film",
   "version": "1.0.0",
-  "description": "Duet 0.3 for Windows · 中文产品短片",
-  "repository": {},
-  "license": "UNLICENSED",
+  "description": "Duet for Windows · English and Chinese Remotion compositions",
+  "repository": { "type": "git", "url": "git+https://github.com/trotsky1997/duet.git", "directory": "film" },
+  "license": "MIT",
   "engines": {
     "node": "^20.19.0 || ^22.13.0 || >=24"
   },

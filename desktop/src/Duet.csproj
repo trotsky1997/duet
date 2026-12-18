@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <AssemblyName>Duet</AssemblyName>
+    <RootNamespace>Duet</RootNamespace>
+    <StartupObject>Duet.Program</StartupObject>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Version>0.5.0</Version>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <NuGetAudit>false</NuGetAudit>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="System.Speech" Version="10.0.0" />
+    <EmbeddedResource Include="Locales\*.json" WithCulture="false" LogicalName="Duet.Locales.%(Filename)%(Extension)" />
+    <EmbeddedResource Include="..\samples\zh-CN\收支明细.xlsx" LogicalName="Duet.zh-CN.Source.xlsx" />
+    <EmbeddedResource Include="..\samples\zh-CN\月度简报.pptx" LogicalName="Duet.zh-CN.Source.pptx" />
+    <EmbeddedResource Include="..\samples\en-US\Income statement.xlsx" LogicalName="Duet.en-US.Source.xlsx" />
+    <EmbeddedResource Include="..\samples\en-US\Monthly review.pptx" LogicalName="Duet.en-US.Source.pptx" />
+  </ItemGroup>
+</Project>
